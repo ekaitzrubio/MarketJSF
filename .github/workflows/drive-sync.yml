@@ -1,0 +1,25 @@
+name: Upload to Google Drive
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Crear archivo ZIP del proyecto
+        run: zip -r proyecto-backup.zip . -x ".git/*" "target/*" ".github/*"
+
+      - name: Subir a Google Drive
+        uses: adityakishore/gdrive-upload-action@v1.0.0
+        with:
+          credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
+          filename: 'proyecto-backup.zip'
+          folderId: ${{ secrets.GDRIVE_FOLDER_ID }}
+          overwrite: true
