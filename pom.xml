@@ -10,7 +10,6 @@
 	<packaging>war</packaging>
 	<name>MarketJSF</name>
 
-
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<maven.compiler.release>17</maven.compiler.release>
@@ -19,15 +18,11 @@
 		<cdi.version>4.0.1</cdi.version>
 		<weld.version>5.1.5.Final</weld.version>
 		<junit.version>5.10.2</junit.version>
+		<hibernate.version>7.4.16.Final</hibernate.version>
+		<mariadb.version>3.5.0</mariadb.version>
+		<jboss-logging.version>3.6.1.Final</jboss-logging.version>
+		<jakarta.inject.version>2.0.1</jakarta.inject.version>
 	</properties>
-
-	<repositories>
-		<repository>
-			<id>objectdb</id>
-			<name>ObjectDB Repository</name>
-			<url>https://m2.objectdb.com</url>
-		</repository>
-	</repositories>
 
 	<dependencies>
 		<!-- Jakarta Faces (JSF) Mojarra -->
@@ -36,6 +31,14 @@
 			<artifactId>jakarta.faces</artifactId>
 			<version>${faces.version}</version>
 		</dependency>
+
+		<!-- Jakarta Inject API -->
+		<dependency>
+			<groupId>jakarta.inject</groupId>
+			<artifactId>jakarta.inject-api</artifactId>
+			<version>${jakarta.inject.version}</version>
+		</dependency>
+		
 		<!-- Servlet API -->
 		<dependency>
 			<groupId>jakarta.servlet</groupId>
@@ -53,28 +56,28 @@
 		<!-- Weld (CDI Implementation for Tomcat) -->
 		<dependency>
 			<groupId>org.jboss.weld.servlet</groupId>
-			<artifactId>weld-servlet-shaded</artifactId>
+			<artifactId>weld-servlet-core</artifactId>
 			<version>${weld.version}</version>
 		</dependency>
 
+		<!-- Hibernate ORM (Jakarta Persistence APIrekin) -->
 		<dependency>
-			<groupId>com.objectdb</groupId>
-			<artifactId>objectdb</artifactId>
-			<version>2.8.1</version>
+			<groupId>org.hibernate.orm</groupId>
+			<artifactId>hibernate-core</artifactId>
+			<version>${hibernate.version}</version>
 		</dependency>
-
+		<!-- Driver JDBC MariaDB -->
 		<dependency>
-			<groupId>org.eclipse.persistence</groupId>
-			<artifactId>javax.persistence</artifactId>
-			<version>2.1.0</version>
+			<groupId>org.mariadb.jdbc</groupId>
+			<artifactId>mariadb-java-client</artifactId>
+			<version>${mariadb.version}</version>
 		</dependency>
-
+		<!-- JBoss Logging Hibernate 7 erabiltzeko -->
 		<dependency>
-			<groupId>javax.transaction</groupId>
-			<artifactId>jta</artifactId>
-			<version>1.1</version>
+			<groupId>org.jboss.logging</groupId>
+			<artifactId>jboss-logging</artifactId>
+			<version>${jboss-logging.version}</version>
 		</dependency>
-
 	</dependencies>
 
 	<build>
