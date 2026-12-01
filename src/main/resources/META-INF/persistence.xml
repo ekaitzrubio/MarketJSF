@@ -7,10 +7,10 @@
 
     <persistence-unit name="iraunkortasuna" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>domain.Seller</class>
+        <class>domain.Sale</class>
 
         <!-- Registra aquí todas tus clases @Entity -->
-        <class>eredua.EskaintzakBean</class>
-        <class>eredua.FacadeBean</class>
 
         <properties>
             <!-- Conexión a MariaDB -->

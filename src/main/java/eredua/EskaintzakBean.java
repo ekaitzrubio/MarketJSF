@@ -10,13 +10,13 @@ import java.nio.file.StandardCopyOption;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
 import javax.imageio.ImageIO;
 
 import businessLogic.BLFacade;
-import configuration.UtilDate;
 import domain.Sale;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
@@ -38,8 +38,6 @@ import jakarta.servlet.http.Part;
 @ViewScoped
 public class EskaintzakBean implements Serializable {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
 	private String izena;
@@ -97,7 +95,7 @@ public class EskaintzakBean implements Serializable {
 	public void sortuEskaintza() {
 		try {
 			SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-			Date dataObj = UtilDate.trim(sdf.parse(data));
+			Date dataObj = trimDate(sdf.parse(data));
 			File fitxategia = kargatuArgazkia();
 
 			Sale sale = facadeBL.createSale(izena, deskribapena, egoera, prezioa, dataObj, email, fitxategia);
@@ -238,5 +236,15 @@ public class EskaintzakBean implements Serializable {
 
 	public void setHautatutakoEskaintza(Sale hautatutakoEskaintza) {
 		this.hautatutakoEskaintza = hautatutakoEskaintza;
+	}
+	
+	private Date trimDate(Date date) {
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+		cal.set(Calendar.HOUR_OF_DAY, 0);
+		cal.set(Calendar.MINUTE, 0);
+		cal.set(Calendar.SECOND, 0);
+		cal.set(Calendar.MILLISECOND, 0);
+		return cal.getTime();
 	}
 }
