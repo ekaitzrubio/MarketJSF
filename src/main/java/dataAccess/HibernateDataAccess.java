@@ -54,9 +54,9 @@ public class HibernateDataAccess  {
 		try { 
 	       
 		    //Create sellers 
-			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez");
-			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga");
-			Seller seller3=new Seller("seller3@gmail.com","Test Seller");
+			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez", "a");
+			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga", "a");
+			Seller seller3=new Seller("seller3@gmail.com","Test Seller", "a");
 
 			
 			//Create products
@@ -223,6 +223,63 @@ public class HibernateDataAccess  {
 		cal.set(Calendar.SECOND, 0);
 		cal.set(Calendar.MILLISECOND, 0);
 		return cal.getTime();
+	}
+	
+	
+	public Seller registerSeller(String email, String name, String password) throws ParamNullException {
+	    if (email == null || name == null || password == null || email.isBlank() || name.isBlank() || password.isBlank()) {
+	        throw new ParamNullException("Posta, izena eta pasahitza ezin dira hutsik egon.");
+	    }
+
+	    db.getTransaction().begin();
+	    
+	    try {
+	    	//Seller existitzen den konprobatzen dugu.
+	        Seller existing = db.find(Seller.class, email);
+	        if (existing != null) {
+	            db.getTransaction().commit();
+	            return null;
+	        }
+	        
+	        //Ez bada existitzen sortu eta datu basean sartzen dugu.
+	        Seller seller = new Seller(email.toLowerCase(), name, password);
+	        db.persist(seller);
+	        db.getTransaction().commit();
+	        System.out.println("Seller registratua: " + email);
+	        return seller;
+	        
+	    } catch (Exception e) {
+	        if (db.getTransaction().isActive()) {
+	            db.getTransaction().rollback();
+	        }
+	        e.printStackTrace();
+	        return null;
+	    }
+	}
+	
+	public Seller loginSeller(String email, String password) throws ParamNullException {
+	    if (email == null || password == null || email.isBlank() || password.isBlank()) {
+	        throw new ParamNullException("Posta eta pasahitza ezin dira hutsik egon.");
+	    }
+
+	    try {
+	        db.getTransaction().begin();
+	        Seller seller = db.find(Seller.class, email);
+	        db.getTransaction().commit();
+
+	        if (seller != null && password.equals(seller.getPass())) {
+	            System.out.println("Login egokia: " + email);
+	            return seller;
+	        }
+	        return null;
+	        
+	    } catch (Exception e) {
+	        if (db.getTransaction().isActive()) {
+	            db.getTransaction().rollback();
+	        }
+	        e.printStackTrace();
+	        return null;
+	    }
 	}
 	
 }

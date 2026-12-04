@@ -18,6 +18,7 @@ public class Seller implements Serializable {
 	@Id 
 	private String email;
 	private String name; 
+	private String pass;
 	
 	@OneToMany(mappedBy = "seller", fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	private List<Sale> sales=new ArrayList<Sale>();
@@ -26,12 +27,33 @@ public class Seller implements Serializable {
 		super();
 	}
 
-	public Seller(String email, String name) {
+	public Seller(String email, String name, String pass) {
 		this.email = email;
 		this.name = name;
+		this.pass = pass;
 	}
 	
 	
+	public String getPass() {
+		return pass;
+	}
+
+	public void setPass(String pass) {
+		this.pass = pass;
+	}
+
+	public List<Sale> getSales() {
+		return sales;
+	}
+
+	public void setSales(List<Sale> sales) {
+		this.sales = sales;
+	}
+
+	public static long getSerialversionuid() {
+		return serialVersionUID;
+	}
+
 	public String getEmail() {
 		return email;
 	}
