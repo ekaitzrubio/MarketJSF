@@ -6,6 +6,7 @@ import java.util.List;
 
 import dataAccess.HibernateDataAccess;
 import domain.Sale;
+import domain.Seller;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
@@ -29,7 +30,8 @@ public class BLFacadeImplementation  implements BLFacade {
 
 	public BLFacadeImplementation()  {		
 		System.out.println("Creating BLFacadeImplementation instance");
-		dbManager=new HibernateDataAccess();		
+		dbManager=new HibernateDataAccess();	
+		dbManager.initializeDB();
 	}
 	
     public BLFacadeImplementation(HibernateDataAccess da)  {
@@ -105,6 +107,46 @@ public class BLFacadeImplementation  implements BLFacade {
         }
         return null;
     }
+
+	@Override
+	public Seller login(String email, String pass) {
+		
+		dbManager.open();
+		
+		Seller seller = null;
+		
+		try {
+	        //System.out.println("Email and pass " + email + pass);
+
+			seller = dbManager.loginSeller(email, pass);
+			//System.out.println("facade selle" + seller);
+		} catch (ParamNullException e) {
+			e.printStackTrace();
+		}
+		
+		dbManager.close();
+		
+		return seller;
+		
+		
+	}
+
+	@Override
+	public Seller register(String email, String pass) {
+		
+		dbManager.open();
+		
+		try {
+			Seller seller = dbManager.registerSeller(email, email, pass);
+		} catch (ParamNullException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}finally {
+			dbManager.close();
+		}
+		
+		return null;
+	}
 
     
 }

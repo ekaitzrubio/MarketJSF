@@ -45,8 +45,7 @@
 
 			<p class="form-group">
 				<h:outputLabel for="email" value="Email" />
-				<h:inputText id="email" value="#{eskaintza.email}" required="true"
-					requiredMessage="Email: Eremu hau derrigorrezkoa da" />
+				<h:inputText value="#{user.currentSeller.email}" readonly="true" />	
 			</p>
 
 			<p class="form-group">

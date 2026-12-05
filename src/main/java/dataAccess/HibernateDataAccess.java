@@ -47,11 +47,20 @@ public class HibernateDataAccess  {
 	 * This method  initializes the database with some products and sellers.
 	 * This method is invoked by the business logic (constructor of BLFacadeImplementation) when the option "initialize" is declared in the tag dataBaseOpenMode of resources/config.xml file
 	 */	
+     
+     
+     
 	public void initializeDB(){
 		
 		db.getTransaction().begin();
 
 		try { 
+			
+			
+			if (db.find(Seller.class,"seller1@gmail.com") != null) {
+				db.getTransaction().commit();
+				return;
+			}
 	       
 		    //Create sellers 
 			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez", "a");
@@ -242,7 +251,7 @@ public class HibernateDataAccess  {
 	        }
 	        
 	        //Ez bada existitzen sortu eta datu basean sartzen dugu.
-	        Seller seller = new Seller(email.toLowerCase(), name, password);
+	        Seller seller = new Seller(email, name, password);
 	        db.persist(seller);
 	        db.getTransaction().commit();
 	        System.out.println("Seller registratua: " + email);
@@ -266,11 +275,15 @@ public class HibernateDataAccess  {
 	        db.getTransaction().begin();
 	        Seller seller = db.find(Seller.class, email);
 	        db.getTransaction().commit();
-
+	        
+	        System.out.println("hibernate find seller " + seller);
+	        
 	        if (seller != null && password.equals(seller.getPass())) {
 	            System.out.println("Login egokia: " + email);
 	            return seller;
 	        }
+	        System.out.println("hibernate find seller in NULL " + seller);
+
 	        return null;
 	        
 	    } catch (Exception e) {

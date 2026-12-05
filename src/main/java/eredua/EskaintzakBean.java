@@ -26,6 +26,7 @@ import jakarta.enterprise.context.*;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -50,6 +51,10 @@ public class EskaintzakBean implements Serializable {
 	private List<Sale> eskaintzak = new ArrayList<>();
 	private String bilaketa = "";
 	private Sale hautatutakoEskaintza;
+	
+	
+	@Inject
+	private UserBean userBean;
 	
 	public EskaintzakBean() {
 		facadeBL = FacadeBean.getBusinessLogic();
@@ -93,12 +98,13 @@ public class EskaintzakBean implements Serializable {
 	}
 
 	public void sortuEskaintza() {
+		
 		try {
 			SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 			Date dataObj = trimDate(sdf.parse(data));
 			File fitxategia = kargatuArgazkia();
 
-			Sale sale = facadeBL.createSale(izena, deskribapena, egoera, prezioa, dataObj, email, fitxategia);
+			Sale sale = facadeBL.createSale(izena, deskribapena, egoera, prezioa, dataObj, userBean.getEmail(), fitxategia);
 
 			if (sale != null) {
 				System.out.println("Eskaintza modu egokian sortu da");
@@ -125,6 +131,11 @@ public class EskaintzakBean implements Serializable {
 		System.out.println("bilatu");
 		return this.eskaintzak = this.facadeBL.getSales(bilaketa);
 	}
+
+	
+	
+	
+	
 
 	public String getIzena() {
 		return izena;

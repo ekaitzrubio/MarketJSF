@@ -33,6 +33,6 @@
 
 	<!-- Hasierako JSFa -->
 	<welcome-file-list>
-		<welcome-file>aukeratu.xhtml</welcome-file>
+		<welcome-file>login.xhtml</welcome-file>
 	</welcome-file-list>
 </web-app>
