@@ -5,6 +5,8 @@ import java.io.Serializable;
 import businessLogic.BLFacade;
 import domain.Seller;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import jdk.jfr.Name;
 
@@ -41,8 +43,17 @@ public class UserBean implements Serializable {
 		return null;
 	}
 	
-	public Seller register() {
-		return facadeBL.register(email, pass);
+	public String register() {
+	    if (facadeBL.register(email, pass) != null) {
+	        FacesContext context = FacesContext.getCurrentInstance();
+	        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Kontua ondo sortu da, hasi saioa", null));
+	        context.getExternalContext().getFlash().setKeepMessages(true);
+	        return "login?faces-redirect=true";
+	    }
+
+	    FacesContext.getCurrentInstance().addMessage(null,
+	            new FacesMessage(FacesMessage.SEVERITY_ERROR, "Ezin izan da kontua sortu (baliteke emaila existitzea)", null));
+	    return null;
 	}
 
 

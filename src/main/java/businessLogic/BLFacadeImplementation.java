@@ -133,19 +133,16 @@ public class BLFacadeImplementation  implements BLFacade {
 
 	@Override
 	public Seller register(String email, String pass) {
-		
-		dbManager.open();
-		
-		try {
-			Seller seller = dbManager.registerSeller(email, email, pass);
-		} catch (ParamNullException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}finally {
-			dbManager.close();
-		}
-		
-		return null;
+	    dbManager.open();
+	    Seller seller = null;
+	    try {
+	        seller = dbManager.registerSeller(email, email, pass);
+	    } catch (ParamNullException e) {
+	        e.printStackTrace();
+	    } finally {
+	        dbManager.close();
+	    }
+	    return seller; 
 	}
 
     
