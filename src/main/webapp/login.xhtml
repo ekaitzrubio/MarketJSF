@@ -19,12 +19,12 @@
 
 			<p class="form-group">
 				<h:outputLabel for="email" value="Email" />
-				<h:inputText id="email" value="#{user.email}" required="true" />
+				<h:inputText id="email" value="#{user.email}" required="true" requiredMessage="Emaila derrigorrezkoa da." />
 			</p>
 
 			<p class="form-group">
 				<h:outputLabel for="password" value="Pasahitza" />
-				<h:inputSecret id="password" value="#{user.pass}" required="true" />
+				<h:inputSecret id="password" value="#{user.pass}" required="true" requiredMessage="Pasahitza derrigorrezkoa da." />
 			</p>
 
 			<div class="form-actions">

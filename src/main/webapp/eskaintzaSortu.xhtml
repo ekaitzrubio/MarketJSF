@@ -31,7 +31,8 @@
 			<p class="form-group">
 				<h:outputLabel for="prezioa" value="Prezioa" />
 				<h:inputText id="prezioa" value="#{eskaintza.prezioa}"
-					required="true" />
+					required="true"
+					requiredMessage="Prezioa: Eremu hau derrigorrezkoa da" />
 			</p>
 
 			<p class="form-group">
@@ -45,7 +46,7 @@
 
 			<p class="form-group">
 				<h:outputLabel for="email" value="Email" />
-				<h:inputText value="#{user.currentSeller.email}" readonly="true" />	
+				<h:inputText id="email" value="#{user.currentSeller.email}" readonly="true" />
 			</p>
 
 			<p class="form-group">

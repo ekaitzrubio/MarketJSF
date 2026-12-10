@@ -82,11 +82,11 @@
 					<div class="modal-card">
 						<h3>#{eskaintza.hautatutakoEskaintza.title}</h3>
 
-						<h:graphicImage library="images"
-							name="#{eskaintza.argazkiFitxategia}"
-							alt="#{eskaintza.hautatutakoEskaintza.title}"
-							styleClass="modal-img"
-							rendered="#{eskaintza.argazkiFitxategia != null}" />
+						<h:panelGroup rendered="#{eskaintza.produktuarenIrudia != null}">
+							<img src="#{eskaintza.produktuarenIrudia}"
+								alt="#{eskaintza.hautatutakoEskaintza.title}"
+								class="modal-img" />
+						</h:panelGroup>
 
 						<p class="form-group">
 							<span class="field-label">Deskribapena:</span>
@@ -120,7 +120,9 @@
 
 						<div class="form-actions">
 							<h:commandButton value="Itxi"
-								action="#{eskaintza.itxiXehetasunak}" />
+								action="#{eskaintza.itxiXehetasunak}">
+								<f:ajax render="@form" />
+							</h:commandButton>
 						</div>
 					</div>
 				</div>
