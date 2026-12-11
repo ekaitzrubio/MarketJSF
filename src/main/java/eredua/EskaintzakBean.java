@@ -157,6 +157,11 @@ public class EskaintzakBean implements Serializable {
 		System.out.println("bilatu");
 		return this.eskaintzak = this.facadeBL.getSales(bilaketa);
 	}
+	
+	public List<Sale> deskribapena() {
+		System.out.println("deskribapenaren bidez bilatu");
+		return this.eskaintzak = this.facadeBL.getSalesByDescription(bilaketa);
+	}	
 
 	public String getIzena() {
 		return izena;

@@ -62,6 +62,16 @@ public class BLFacadeImplementation  implements BLFacade {
 		return rides;
 	}
 	
+	
+	public List<Sale> getSalesByDescription(String desc){
+		dbManager.open();
+		List<Sale>  rides=dbManager.getSalesByDescription(desc);
+		dbManager.close();
+		return rides;
+	}
+	
+	
+	
 	/**
 	    * {@inheritDoc}
 	    */

@@ -188,7 +188,20 @@ public class HibernateDataAccess  {
 		  }
 	 	return res;
 	}
+	
+	public List<Sale> getSalesByDescription(String desc) {
+	    System.out.println(">> DataAccess: getSalesByDescription => text= " + desc);
 
+	    TypedQuery<Sale> query = db.createQuery(
+	        "SELECT s FROM Sale s WHERE LOWER(s.description) LIKE LOWER(?1)",
+	        Sale.class
+	    );
+	    query.setParameter(1, "%" + desc + "%");
+
+	    return query.getResultList();
+	}
+	
+	
 
 	public BufferedImage getFile(String fileName) {
 		File file=new File(basePath+fileName);

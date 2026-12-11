@@ -42,6 +42,10 @@ public interface BLFacade  {
 	 */
 	public List<Sale> getSales(String desc);
 	
+	
+	
+	public List<Sale> getSalesByDescription(String desc);
+	
 	/**
 	 * 	 * This method retrieves the products that contain a desc text in a title and the publicationDate today or before
 	 * 
